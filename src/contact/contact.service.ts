@@ -182,8 +182,9 @@ export class ContactService implements OnModuleInit {
     const from = this.configService.get<string>('EMAIL_USER');
     const adminTo = this.configService.get<string>('EMAIL_TO');
 
-    if (!from) throw new Error('EMAIL_USER missing');
-    if (!adminTo) throw new Error('EMAIL_TO missing');
+    if (!from) throw new Error('EMAIL_USER not configured');
+    if (!adminTo) throw new Error('EMAIL_TO not configured');
+    if (!this.transporter) throw new Error('Email transporter not initialized');
 
     const html = this.generateEmailTemplate(dto);
 
